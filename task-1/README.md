@@ -1,59 +1,260 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Clearwave - Laravel Web Application
 
-## About Laravel
+## Project Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Clearwave is a responsive web application developed as part of a Field Training assignment.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The project started as an HTML, CSS, and JavaScript website and was converted into a Laravel application.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The website supports both Arabic and English and includes database-driven pricing plans.
 
-## Learning Laravel
+## Technologies Used
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Laravel 12
+- PHP 8.2+
+- HTML5
+- CSS3
+- JavaScript
+- Blade Templates
+- SQLite
+- Git and GitHub
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Main Features
 
-## Laravel Sponsors
+### 1. Laravel Integration
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+The original HTML website was converted into a Laravel application using:
 
-### Premium Partners
+- Routes
+- Controllers
+- Blade Templates
+- Laravel Asset Management
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+The homepage is managed by `HomeController`.
 
-## Contributing
+### 2. Multilingual Support
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The application supports:
 
-## Code of Conduct
+- English (`/en`)
+- Arabic (`/ar`)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Localization is handled using:
 
-## Security Vulnerabilities
+- mcamara/laravel-localization
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Static website translations are stored in:
 
-## License
+- `lang/en/site.php`
+- `lang/ar/site.php`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The Arabic version includes RTL layout support.
+
+### 3. Database-Driven Pricing
+
+Pricing plans are stored in an SQLite database.
+
+The main database tables are:
+
+- `plans`
+- `plan_translations`
+
+The application includes three initial pricing plans:
+
+- Starter
+- Professional
+- Enterprise
+
+Prices and plan settings are stored in the `plans` table.
+
+Plan names, descriptions, and features are stored in the `plan_translations` table.
+
+### 4. Database Translations
+
+The application uses:
+
+- astrotomic/laravel-translatable
+
+This package allows pricing plans to display translated content according to the selected language.
+
+### 5. Dynamic Pricing
+
+The pricing section supports:
+
+- Monthly billing
+- Annual billing
+- Dynamic prices loaded from the database
+- Arabic and English plan descriptions
+- Translated plan features
+
+JavaScript handles the monthly and annual pricing toggle.
+
+### 6. Responsive Design
+
+The website supports desktop, tablet, and mobile layouts.
+
+The application includes:
+
+- Responsive navigation
+- Mobile menu
+- Language switcher
+- Interactive mobile application carousel
+- Pricing cards
+- Testimonials
+- Integrations
+- FAQ accordion
+
+## Project Structure
+
+Important files and directories:
+
+- `routes/web.php` - Application routes
+- `app/Http/Controllers/HomeController.php` - Homepage controller
+- `app/Models/Plan.php` - Pricing plan model
+- `app/Models/PlanTranslation.php` - Plan translation model
+- `resources/views/pages/home.blade.php` - Homepage view
+- `lang/ar/site.php` - Arabic translations
+- `lang/en/site.php` - English translations
+- `database/migrations/` - Database migrations
+- `database/seeders/PlanSeeder.php` - Initial pricing data
+- `public/css/` - Stylesheets
+- `public/js/` - JavaScript files
+- `public/images/` - Website images
+
+## Installation
+
+### Requirements
+
+- PHP 8.2 or later
+- Composer
+- PHP SQLite extensions enabled
+
+### Step 1: Install Dependencies
+
+Open a terminal inside the `task-1` directory and run:
+
+```bash
+composer install
+```
+
+### Step 2: Environment Configuration
+
+Create an `.env` file from `.env.example`.
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+### Step 3: Configure SQLite
+
+Create a file named `database.sqlite` inside the `database` directory if it does not already exist.
+
+Configure the following values in `.env`:
+
+```env
+DB_CONNECTION=sqlite
+DB_DATABASE=database/database.sqlite
+```
+
+Clear the configuration cache:
+
+```bash
+php artisan config:clear
+```
+
+### Step 4: Run Migrations
+
+```bash
+php artisan migrate
+```
+
+### Step 5: Insert Pricing Plans
+
+```bash
+php artisan db:seed --class=PlanSeeder
+```
+
+This command inserts the initial pricing plans and their Arabic and English translations.
+
+### Step 6: Run the Application
+
+```bash
+php artisan serve
+```
+
+Open the application in your browser:
+
+English:
+http://127.0.0.1:8000/en
+
+Arabic:
+http://127.0.0.1:8000/ar
+
+Note: If PHP is not available in the system PATH on Windows, use the full path to the PHP executable.
+
+## Database Design
+
+### plans
+
+Stores the main plan information:
+
+- id
+- slug
+- monthly_price
+- annual_monthly_price
+- is_popular
+- is_active
+- sort_order
+- timestamps
+
+### plan_translations
+
+Stores translated plan information:
+
+- id
+- plan_id
+- locale
+- name
+- description
+- features
+
+The `locale` field supports `ar` and `en`.
+
+## Testing
+
+The project was tested for:
+
+- Arabic and English localization
+- RTL layout
+- Responsive mobile design
+- Monthly and annual pricing
+- Dynamic database pricing
+- FAQ interactions
+- Navigation functionality
+
+The database connection was verified by changing a plan price in SQLite and confirming that the updated value appeared on the website.
+
+## Notes
+
+- The project does not include user authentication.
+- Pricing plans are managed through Laravel models, migrations, and seeders.
+- Local `.env` files and SQLite database files are not included in the repository.
+- Database tables and initial plan data can be recreated using migrations and the PlanSeeder.
+- The original frontend design was adapted for Laravel while retaining its core styling and interactive features.
+
+## Credits
+
+Original frontend template: TemplateMo 622 Clearwave
+
+https://templatemo.com/tm-622-clearwave
+
+Laravel implementation, database integration, and multilingual support were completed as part of the Field Training project.
