@@ -257,32 +257,121 @@ updatePositions();
 setZoom(zoomLevel);
 startAuto();
 
-/* ── PRICING TOGGLE ── */
-const prices = { starter: [20, 13], pro: [60, 39], ent: [150, 98] };
-const annualTotals = { starter: 156, pro: 468, ent: 1176 };
-let isAnnual = false;
+
+/* ── PRICING TOGGLE (DATABASE) ── */
+
+const pricingSection = document.getElementById('pricing');
 const pricingToggle = document.getElementById('pricingToggle');
 const monthlyLabel = document.getElementById('monthlyLabel');
 const annualLabel = document.getElementById('annualLabel');
 
-function updatePricing() {
-    const idx = isAnnual ? 1 : 0;
-    document.getElementById('price-starter').textContent = prices.starter[idx];
-    document.getElementById('price-pro').textContent = prices.pro[idx];
-    document.getElementById('price-ent').textContent = prices.ent[idx];
-    document.getElementById('annual-note-starter').textContent = isAnnual ? `$${annualTotals.starter} billed annually` : '\u00a0';
-    document.getElementById('annual-note-pro').textContent = isAnnual ? `$${annualTotals.pro} billed annually` : '\u00a0';
-    document.getElementById('annual-note-ent').textContent = isAnnual ? `$${annualTotals.ent} billed annually` : '\u00a0';
-    monthlyLabel.classList.toggle('active', !isAnnual);
-    annualLabel.classList.toggle('active', isAnnual);
-    pricingToggle.classList.toggle('annual', isAnnual);
-    pricingToggle.setAttribute('aria-checked', isAnnual);
+const pricingCards = document.querySelectorAll(
+    '#pricing .pricing-card'
+);
+
+const currentLocale = pricingSection.dataset.locale;
+
+let isAnnual = false;
+
+// Display Arabic digits on Arabic pages
+function formatPlanPrice(value) {
+    const locale = currentLocale === 'ar'
+        ? 'ar-EG'
+        : 'en-US';
+
+    return new Intl.NumberFormat(locale, {
+        maximumFractionDigits: 2
+    }).format(value);
 }
 
-pricingToggle.addEventListener('click', () => { isAnnual = !isAnnual; updatePricing(); });
-pricingToggle.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); isAnnual = !isAnnual; updatePricing(); }
+function updatePricing() {
+
+    pricingCards.forEach(card => {
+
+        // Read values provided by Laravel
+        const monthlyPrice = Number(
+            card.dataset.monthlyPrice
+        );
+
+        const annualMonthlyPrice = Number(
+            card.dataset.annualMonthlyPrice
+        );
+
+        const priceAmount = card.querySelector(
+            '.price-amount'
+        );
+
+        const annualNote = card.querySelector(
+            '.price-annual-note'
+        );
+
+        // Choose monthly or annual price
+        const selectedPrice = isAnnual
+            ? annualMonthlyPrice
+            : monthlyPrice;
+
+        priceAmount.textContent = formatPlanPrice(
+            selectedPrice
+        );
+
+        if (isAnnual) {
+
+            // Annual total = monthly annual rate x 12
+            const total = annualMonthlyPrice * 12;
+
+            const formattedTotal = '$' + formatPlanPrice(total);
+
+            const template = card.dataset.annualNoteTemplate;
+
+            annualNote.textContent = template.replace(
+                '__TOTAL__',
+                formattedTotal
+            );
+
+        } else {
+
+            annualNote.textContent = '\u00a0';
+
+        }
+
+    });
+
+    // Update toggle appearance
+    monthlyLabel.classList.toggle('active', !isAnnual);
+
+    annualLabel.classList.toggle('active', isAnnual);
+
+    pricingToggle.classList.toggle('annual', isAnnual);
+
+    pricingToggle.setAttribute(
+        'aria-checked',
+        String(isAnnual)
+    );
+}
+
+// Toggle by mouse
+pricingToggle.addEventListener('click', () => {
+    isAnnual = !isAnnual;
+    updatePricing();
 });
+
+// Toggle by keyboard
+pricingToggle.addEventListener('keydown', e => {
+
+    if (e.key === 'Enter' || e.key === ' ') {
+
+        e.preventDefault();
+
+        isAnnual = !isAnnual;
+
+        updatePricing();
+    }
+
+});
+
+// Initialize from database prices
+updatePricing();
+
 
 /* ── FAQ ACCORDION ── */
 const faqItems = document.querySelectorAll('.faq-item');
@@ -311,5 +400,9 @@ faqToggleAllBtn.addEventListener('click', () => {
         item.querySelector('.faq-question').setAttribute('aria-expanded', String(allOpen));
     });
     faqToggleIcon.textContent = allOpen ? '−' : '+';
-    faqToggleAllBtn.lastChild.textContent = allOpen ? ' Collapse all' : ' Expand all';
+
+    faqToggleAllBtn.lastChild.textContent = allOpen
+        ? ' ' + faqToggleAllBtn.dataset.collapseLabel
+        : ' ' + faqToggleAllBtn.dataset.expandLabel;
+
 });

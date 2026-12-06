@@ -1346,14 +1346,22 @@ body::before {
     z-index: 4;
 }
 
+
 /* Reflection floor line */
-position: absolute;
-bottom: 60px;
-left: 0;
-right: 0;
-height: 1px;
-background: linear-gradient(90deg, transparent, var(--border), transparent);
+.carousel-stage::after {
+    content: '';
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            var(--border),
+            transparent);
+    pointer-events: none;
 }
+
 
 /* Controls */
 .carousel-controls {
@@ -2465,5 +2473,206 @@ background: linear-gradient(90deg, transparent, var(--border), transparent);
 
     .trust-divider {
         display: none;
+    }
+}
+
+
+/* ========================================
+   ARABIC RTL SUPPORT
+   ======================================== */
+
+/* Arabic font and direction */
+html[dir="rtl"] body {
+    font-family: 'Tajawal', Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.7;
+}
+
+/* Arabic headings */
+html[dir="rtl"] .hero-title,
+html[dir="rtl"] .section-title,
+html[dir="rtl"] .feature-title,
+html[dir="rtl"] .cta-title {
+    font-family: 'Tajawal', Tahoma, sans-serif;
+    line-height: 1.35;
+    letter-spacing: 0;
+}
+
+/* Highlighted text */
+html[dir="rtl"] .hero-title em,
+html[dir="rtl"] .section-title em,
+html[dir="rtl"] .feature-title em,
+html[dir="rtl"] .cta-title em {
+    font-family: 'Tajawal', Tahoma, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+}
+
+/* Keep English brand names readable */
+html[dir="rtl"] .nav-logo,
+html[dir="rtl"] .integration-name {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* Feature rows: preserve alternating layout */
+html[dir="rtl"] .feature-row.reverse {
+    direction: ltr;
+}
+
+html[dir="rtl"] .feature-row.reverse>* {
+    direction: rtl;
+}
+
+/* Pricing cards */
+html[dir="rtl"] .pricing-card {
+    text-align: right;
+}
+
+html[dir="rtl"] .pricing-price {
+    direction: ltr;
+    justify-content: flex-end;
+}
+
+html[dir="rtl"] .pricing-cta {
+    text-align: center;
+}
+
+/* Keep pricing switch movement consistent */
+html[dir="rtl"] .pricing-toggle {
+    direction: ltr;
+}
+
+/* Keep charts and animations in original order */
+html[dir="rtl"] .db-chart,
+html[dir="rtl"] .dashboard-bar,
+html[dir="rtl"] .ticker-track,
+html[dir="rtl"] .carousel-stage {
+    direction: ltr;
+}
+
+/* Right-aligned Arabic content */
+html[dir="rtl"] .testimonial-card,
+html[dir="rtl"] .faq-sidebar,
+html[dir="rtl"] .faq-list,
+html[dir="rtl"] .footer-brand,
+html[dir="rtl"] .footer-links {
+    text-align: right;
+}
+
+/* Statistics borders */
+html[dir="rtl"] .stat-card {
+    border-right: none;
+    border-left: 1px solid var(--border);
+}
+
+html[dir="rtl"] .stat-card:last-child {
+    border-left: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 1024px) {
+    html[dir="rtl"] .stat-card {
+        border-left: none;
+    }
+}
+
+@media (max-width: 768px) {
+    html[dir="rtl"] .hero-title {
+        line-height: 1.4;
+    }
+
+    html[dir="rtl"] .cta-inner {
+        text-align: right;
+    }
+}
+
+
+/* ========================================
+   ARABIC TYPOGRAPHY IMPROVEMENTS
+   ======================================== */
+
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .feature-number,
+html[dir="rtl"] .pricing-tier,
+html[dir="rtl"] .footer-col-label {
+    letter-spacing: 0;
+    font-size: 0.9rem;
+}
+
+/* Pricing cards */
+html[dir="rtl"] .pricing-tier {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+html[dir="rtl"] .pricing-desc,
+html[dir="rtl"] .pricing-feature {
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+html[dir="rtl"] .price-annual-note,
+html[dir="rtl"] .price-period {
+    font-size: 0.95rem;
+}
+
+html[dir="rtl"] .pricing-cta {
+    font-size: 1rem;
+}
+
+/* Dashboard */
+html[dir="rtl"] .db-title {
+    font-size: 1rem;
+}
+
+html[dir="rtl"] .db-stat-label,
+html[dir="rtl"] .float-badge-text {
+    font-size: 0.85rem;
+}
+
+/* Feature descriptions */
+html[dir="rtl"] .feature-desc,
+html[dir="rtl"] .feature-check {
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* Testimonials */
+html[dir="rtl"] .testimonial-quote {
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+/* FAQ */
+html[dir="rtl"] .faq-question {
+    font-size: 1.05rem;
+}
+
+html[dir="rtl"] .faq-answer-inner {
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* Footer */
+html[dir="rtl"] .footer-links a,
+html[dir="rtl"] .footer-brand-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Mobile readability */
+@media (max-width: 768px) {
+    html[dir="rtl"] .pricing-card {
+        padding: 30px 24px;
+    }
+
+    html[dir="rtl"] .pricing-feature {
+        font-size: 0.95rem;
+    }
+
+    html[dir="rtl"] .section-title {
+        line-height: 1.4;
     }
 }
