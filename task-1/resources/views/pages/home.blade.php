@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  
   <title>{{ app()->getLocale() === 'ar' ? 'Clearwave | مساحة عملك بوضوح' : 'Clearwave | Work Smarter' }}</title>
 
   <!--
@@ -24,7 +24,7 @@
 
   <link rel="stylesheet" href="{{ asset('css/templatemo-622-clearwave.css') }}" />
 
-
+  
   <link rel="icon"
         type="image/svg+xml"
         href="{{ asset('favicon.svg') }}?v=5">
@@ -33,7 +33,7 @@
 </head>
 <body>
 
-
+  
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu"
@@ -110,7 +110,7 @@
        class="btn-ghost"
        style="display: inline-flex; align-items: center; gap: 8px;">
                           <!-- SVG هينا الايقونة تبعت اللغة بصيغة   -->
-        <img src="{{ asset('icons/globe.svg') }}"
+        <img src="{{ asset('icons/globe.svg') }}"   
              alt="Language"
              width="20"
              height="20">
@@ -137,30 +137,30 @@
           <div class="hero-badge reveal">
             <div class="hero-badge-dot">✦</div>
 
-              <span>{{ __('site.hero_badge_before') }} <strong>{{ __('site.hero_badge_rank') }}</strong> {{ __('site.hero_badge_after') }}</span>
+              <span>{{ $hero->badge_before }} <strong>{{ $hero->badge_rank }}</strong> {{ $hero->badge_after }}</span>
           </div>
           <!-- ========================================================== -->
               <h1 class="hero-title reveal reveal-delay-1">
-                  {{ __('site.hero_title') }}<br>
-                  <em>{{ __('site.hero_highlight') }}</em>
+                  {{ $hero->title }}<br>
+                  <em>{{ $hero->highlight }}</em>
               </h1>
             <!-- ========================================================== -->
           </h1>
-
+          
             <p class="hero-sub reveal reveal-delay-2">
-                {{ __('site.hero_description') }}
+                {{ $hero->description }}
             </p>
 
            <!-- ======================================= -->
             <div class="hero-actions reveal reveal-delay-3">
-                <a href="#" class="btn-primary-lg">
-                    {{ __('site.hero_button') }}
+                <a href="{{ $hero->button_url }}" class="btn-primary-lg">
+                    {{ $hero->button_text }}
                     <span class="btn-arrow">→</span>
                 </a>
 
-                <a href="#screens" class="btn-outline-lg">
+                <a href="{{ $hero->demo_url }}" class="btn-outline-lg">
                     <span>▶</span>
-                    {{ __('site.hero_demo') }}
+                    {{ $hero->demo_text }}
                 </a>
             </div>
 
@@ -169,78 +169,124 @@
           <div class="hero-trust reveal reveal-delay-4">
             <div class="trust-item">
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              {{ __('site.hero_trust_1') }}
+              {{ $hero->trust_1 }}
             </div>
             <div class="trust-divider"></div>
             <div class="trust-item">
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              {{ __('site.hero_trust_2') }}
+              {{ $hero->trust_2 }}
             </div>
             <div class="trust-divider"></div>
             <div class="trust-item">
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              {{ __('site.hero_trust_3') }}
+              {{ $hero->trust_3 }}
             </div>
           </div>
         </div>
+        
         <div class="hero-visual reveal reveal-delay-2">
-          <div class="hero-dashboard">
-            <div class="dashboard-bar">
-              <div class="db-dot"></div><div class="db-dot"></div><div class="db-dot"></div>
-            </div>
-            <div class="dashboard-body">
-              <div class="db-header">
+            <div class="hero-dashboard">
+                <div class="dashboard-bar">
+                    <div class="db-dot"></div>
+                    <div class="db-dot"></div>
+                    <div class="db-dot"></div>
+                </div>
 
-              <div class="db-title">{{ __('site.dashboard_title') }}</div>
-                <div class="db-tag">{{ __('site.dashboard_live') }}</div>
-              </div>
-              <div class="db-chart">
-                <div class="db-bar" style="height:35%"></div>
-                <div class="db-bar" style="height:55%"></div>
-                <div class="db-bar" style="height:42%"></div>
-                <div class="db-bar active" style="height:75%"></div>
-                <div class="db-bar" style="height:60%"></div>
-                <div class="db-bar active" style="height:88%"></div>
-                <div class="db-bar" style="height:70%"></div>
-                <div class="db-bar active" style="height:92%"></div>
-              </div>
-              <div class="db-stats">
-                <div class="db-stat">
-                  <div class="db-stat-val">94<span style="font-size:.9rem;color:var(--accent)">%</span></div>
-                  <div class="db-stat-label">{{ __('site.dashboard_task_rate') }}</div>
-                  <div class="db-stat-change">+12%</div>
+                <div class="dashboard-body">
+                    <div class="db-header">
+                        <div class="db-title">
+                            {{ $heroDashboard->title }}
+                        </div>
+
+                        <div class="db-tag">
+                            {{ $heroDashboard->live }}
+                        </div>
+                    </div>
+
+                    <div class="db-chart">
+                        @foreach ($heroDashboard->chart_values as $index => $value)
+                            <div
+                                class="db-bar {{ in_array($index, [3, 5, 7]) ? 'active' : '' }}"
+                                style="height:{{ (int) $value }}%">
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="db-stats">
+
+                        <div class="db-stat">
+                            <div class="db-stat-val">
+                                {{ $heroDashboard->task_rate }}<span style="font-size:.9rem;color:var(--accent)">%</span>
+                            </div>
+
+                            <div class="db-stat-label">
+                                {{ $heroDashboard->task_rate_label }}
+                            </div>
+
+                            <div class="db-stat-change">
+                                {{ sprintf('%+d', $heroDashboard->task_rate_change) }}%
+                            </div>
+                        </div>
+
+                        <div class="db-stat">
+                            <div class="db-stat-val">
+                                {{ $heroDashboard->active_users }}<span style="font-size:.9rem;color:var(--accent)">k</span>
+                            </div>
+
+                            <div class="db-stat-label">
+                                {{ $heroDashboard->active_users_label }}
+                            </div>
+
+                            <div class="db-stat-change">
+                                {{ sprintf('%+d', $heroDashboard->active_users_change) }}%
+                            </div>
+                        </div>
+
+                        <div class="db-stat">
+                            <div class="db-stat-val">
+                                {{ $heroDashboard->saved_hours }}<span style="font-size:.9rem;color:var(--accent)">h</span>
+                            </div>
+
+                            <div class="db-stat-label">
+                                {{ $heroDashboard->saved_label }}
+                            </div>
+
+                            <div class="db-stat-change">
+                                {{ sprintf('%+d', $heroDashboard->saved_hours_change) }}%
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
-                <div class="db-stat">
-                  <div class="db-stat-val">2.4<span style="font-size:.9rem;color:var(--accent)">k</span></div>
-                  <div class="db-stat-label">{{ __('site.dashboard_active_users') }}</div>
-                  <div class="db-stat-change">+8%</div>
-                </div>
-                <div class="db-stat">
-                  <div class="db-stat-val">18<span style="font-size:.9rem;color:var(--accent)">h</span></div>
-                  <div class="db-stat-label">{{ __('site.dashboard_saved') }}</div>
-                  <div class="db-stat-change">+24%</div>
-                </div>
-              </div>
             </div>
-          </div>
-          <div class="hero-float-badge">
-            <div class="float-badge-icon">✦</div>
-            <div class="float-badge-text">
-              <strong>{{ __('site.dashboard_integration') }} </strong>
-              <span>{{ __('site.dashboard_slack') }}</span>
+
+            <div class="hero-float-badge">
+                <div class="float-badge-icon">✦</div>
+
+                <div class="float-badge-text">
+                    <strong>{{ $heroDashboard->integration }} </strong>
+                    <span>{{ $heroDashboard->slack }}</span>
+                </div>
             </div>
-          </div>
-          <div class="hero-float-badge-2">
-            <div class="float-badge-2-val">↑ 34%</div>
-            <div class="float-badge-2-label">{{ __('site.dashboard_output') }}</div>
-          </div>
+
+            <div class="hero-float-badge-2">
+                <div class="float-badge-2-val">
+                    {{ $heroDashboard->output_percentage < 0 ? '↓' : '↑' }}
+                    {{ abs($heroDashboard->output_percentage) }}%
+                </div>
+
+                <div class="float-badge-2-label">
+                    {{ $heroDashboard->output_label }}
+                </div>
+            </div>
         </div>
+
       </div>
     </div>
   </section>
 
   <!-- ── 3. LOGO TICKER ── -->
-
+  
 <!-- LOGO TICKER -->
 <div class="ticker-section">
 
@@ -354,7 +400,7 @@
   <!-- ── 5. 3D PHONE CAROUSEL ── -->
   <section class="carousel-section" id="screens">
     <div class="container">
-
+     
   <div class="carousel-header">
 
     <div class="section-label reveal">
@@ -761,7 +807,7 @@
 
     </div>
 </section>
-
+   
   <!-- ── 6. STATS ── -->
   <section class="stats-section">
     <div class="container">
@@ -790,7 +836,7 @@
           <div class="stat-label">
             {{ __('site.stat_hours_label') }}
             </div>
-          <div class="stat-sublabel">
+          <div class="stat-sublabel"> 
                 {{ __('site.stat_hours_sub') }}
                 </div>
         </div>
@@ -934,10 +980,10 @@
 
 </section>
 
-
+  
 
   <!-- ── 8. TESTIMONIALS ── -->
-
+  
 <!-- TESTIMONIALS -->
 <section class="testimonials-section" id="testimonials">
     <div class="container">
@@ -1105,7 +1151,7 @@
 
         </div>
 
-
+        
 <div class="integrations-grid">
 
     @php
@@ -1149,7 +1195,7 @@
 
 
   <!-- ── 10. FAQ ── -->
-
+  
 <!-- FAQ SECTION -->
 <section class="faq-section" id="faq">
     <div class="container">
@@ -1186,35 +1232,23 @@
             </div>
 
             <!-- FAQ Questions -->
-            <div class="faq-list reveal reveal-delay-1"
-                 id="faqList">
-
-                @for ($i = 1; $i <= 6; $i++)
-
+           
+            <div class="faq-list reveal reveal-delay-1" id="faqList">
+                @foreach ($faqs as $faq)
                     <div class="faq-item">
-
-                        <div
-                            class="faq-question"
-                            tabindex="0"
-                            role="button"
-                            aria-expanded="false"
-                        >
-                            {{ __('site.faq_' . $i . '_question') }}
-
+                        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                            {{ $faq->question }}
                             <div class="faq-icon">+</div>
                         </div>
-
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                {{ __('site.faq_' . $i . '_answer') }}
+                                {{ $faq->answer }}
                             </div>
                         </div>
-
                     </div>
-
-                @endfor
-
+                @endforeach
             </div>
+
 
         </div>
 
@@ -1267,7 +1301,7 @@
 
 
   <!-- ── 12. FOOTER ── -->
-
+  
 
 <!-- FOOTER -->
 <footer class="footer">

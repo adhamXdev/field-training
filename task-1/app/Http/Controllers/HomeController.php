@@ -3,18 +3,35 @@
 namespace App\Http\Controllers;
 
 use App\Models\Plan;
+use App\Models\Faq;
+use App\Models\HeroSection;
+use App\Models\HeroDashboard;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        // هينا راح يجيب الخطة من الداتا بيز
         $plans = Plan::with('translations')
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->get();
 
-        //هينا حيروح يرسل الخطة للصفحة الرئيسية
-        return view('pages.home', compact('plans'));
+        $faqs = Faq::with('translations')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $hero = HeroSection::with('translations')
+            ->firstOrFail();
+
+        $heroDashboard = HeroDashboard::with('translations')
+            ->firstOrFail();
+
+        return view('pages.home', compact(
+            'plans',
+            'faqs',
+            'hero',
+            'heroDashboard'
+        ));
     }
 }

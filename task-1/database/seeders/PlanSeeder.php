@@ -56,7 +56,7 @@ class PlanSeeder extends Seeder
                 ]
             );
 
-            // حفظ لغتين الترجمة العربي والانجليزي
+            // حفظ لغتين الترجمة العربي والانجليزي 
             foreach (['en', 'ar'] as $locale) {
 
                 $features = [];
@@ -86,7 +86,7 @@ class PlanSeeder extends Seeder
                 $translation->features = $features;
             }
 
-            //Astrotomic حفظ الترجمة عن طريق
+            //Astrotomic حفظ الترجمة عن طريق 
             $plan->save();
         }
 
